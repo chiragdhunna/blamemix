@@ -1,0 +1,23 @@
+{
+  "status": "found",
+  "drop": 1.0,
+  "blames": [
+    {
+      "mix": [
+        "context_window",
+        "history"
+      ],
+      "drop": 1.0,
+      "needed": true
+    }
+  ],
+  "innocent": [
+    "wording",
+    "temperature",
+    "answer_limit",
+    "question"
+  ],
+  "fixed_without": true,
+  "calls": 420,
+  "unsure": 0
+}

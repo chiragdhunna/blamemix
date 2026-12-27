@@ -1,7 +1,7 @@
 # A support bot was "optimised" in six ways at once, and it got worse.
 # Needs Ollama and a small model: ollama pull qwen2.5:1.5b
 command = "python support_bot.py"
-examples = 80
+examples = 60
 batch = 10
 budget = 2500
 

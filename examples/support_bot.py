@@ -8,6 +8,7 @@ import json
 import os
 import random
 import sys
+import urllib.error
 import urllib.request
 
 URL = os.environ.get("OLLAMA_URL", "http://127.0.0.1:11434") + "/api/chat"
@@ -43,8 +44,14 @@ def ask(settings: dict, example: int) -> float:
     }
     body = {"model": MODEL, "messages": messages, "stream": False, "options": options}
     request = urllib.request.Request(URL, json.dumps(body).encode())
-    with urllib.request.urlopen(request, timeout=300) as reply:
-        return float(order in json.load(reply)["message"]["content"])
+    try:
+        with urllib.request.urlopen(request, timeout=300) as reply:
+            return float(order in json.load(reply)["message"]["content"])
+    except urllib.error.HTTPError as error:
+        message = error.read().decode(errors="replace")
+        if "context size" in message:
+            return 0.0  # the conversation does not fit, so the customer gets no answer
+        raise SystemExit(f"Ollama answered with status {error.code}: {message}") from None
 
 
 request = json.load(sys.stdin)

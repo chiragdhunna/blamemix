@@ -34,7 +34,21 @@ A simulated system with 7 changes, 400 examples, noisy scores and planted faults
 
 Testing one by one always costs 3,600 evaluations here, and every combination costs 51,200. Full data: [`results/bench.json`](results/bench.json).
 
-<!-- live -->
+### On a real model
+
+A small support bot runs on Qwen2.5 1.5B in Ollama. Six settings were changed at once, and it went from always remembering the customer's order number to never remembering it:
+
+```text
+BLAME  context_window + history
+  together enough to lose 100.0% on the old system
+  none of them does it with one of the others missing
+
+Cleared: wording, temperature, answer_limit, question
+
+420 evaluations
+```
+
+A smaller context window is fine with a short history, and a long history is fine with a large window. Together, the first message no longer fits, and that is where the order number was. The example was built to contain this trap, but the failure is real. Data: [`results/live-ollama.json`](results/live-ollama.json).
 
 ## Quick start
 
