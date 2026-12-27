@@ -1,0 +1,30 @@
+# A support bot was "optimised" in six ways at once, and it got worse.
+# Needs Ollama and a small model: ollama pull qwen2.5:1.5b
+command = "python support_bot.py"
+examples = 80
+batch = 10
+budget = 2500
+
+[changes.context_window]   # smaller, to save memory
+old = 4096
+new = 1024
+
+[changes.history]          # more past messages, to remember more
+old = 4
+new = 24
+
+[changes.wording]
+old = "You are a helpful support agent."
+new = "You are a friendly, concise support agent for an online shop."
+
+[changes.temperature]
+old = 0.0
+new = 0.3
+
+[changes.answer_limit]
+old = 40
+new = 24
+
+[changes.question]
+old = "What is my order number? Reply with the number only."
+new = "Tell me my order number again. Only the number, please."
