@@ -1,0 +1,77 @@
+{
+  "changes": 7,
+  "examples": 400,
+  "repeats": 60,
+  "faults": {
+    "one change": {
+      "blamemix": {
+        "right": 60,
+        "mean_calls": 1924
+      },
+      "one by one": {
+        "right": 60,
+        "mean_calls": 3600
+      },
+      "every combination": {
+        "right": 60,
+        "mean_calls": 51200
+      }
+    },
+    "a pair": {
+      "blamemix": {
+        "right": 60,
+        "mean_calls": 4709
+      },
+      "one by one": {
+        "right": 0,
+        "mean_calls": 3600
+      },
+      "every combination": {
+        "right": 60,
+        "mean_calls": 51200
+      }
+    },
+    "three together": {
+      "blamemix": {
+        "right": 60,
+        "mean_calls": 6356
+      },
+      "one by one": {
+        "right": 0,
+        "mean_calls": 3600
+      },
+      "every combination": {
+        "right": 60,
+        "mean_calls": 51200
+      }
+    },
+    "two separate changes": {
+      "blamemix": {
+        "right": 60,
+        "mean_calls": 2968
+      },
+      "one by one": {
+        "right": 60,
+        "mean_calls": 3600
+      },
+      "every combination": {
+        "right": 60,
+        "mean_calls": 51200
+      }
+    },
+    "a pair, hidden by an improvement": {
+      "blamemix": {
+        "right": 60,
+        "mean_calls": 4959
+      },
+      "one by one": {
+        "right": 0,
+        "mean_calls": 3600
+      },
+      "every combination": {
+        "right": 60,
+        "mean_calls": 51200
+      }
+    }
+  }
+}
